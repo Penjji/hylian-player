@@ -1,5 +1,8 @@
+import main_window
+
+
 def main():
-    print("Hello from hylian-player!")
+    
 
 
 if __name__ == "__main__":
