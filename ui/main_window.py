@@ -6,7 +6,7 @@ from .player_bar import create_player_bar
 from .sidebar import create_sidebar
 
 
-def create_main_window():
+def create_main_window(player):
     app = tk.Tk()
 
     # Main Window
@@ -15,7 +15,7 @@ def create_main_window():
     app.columnconfigure(0, weight=1)
     app.rowconfigure(0, weight=1)
 
-    style = ttk.Style()
+    style = ttk.Style()  # Color Palette Main Background-#183D28 Dark Panels-#102A1D Borders and accents-#B79A50 Text-#E8D9AC
     style.configure("TFrame", background="#183D2B")
     style.configure("TLabel", background="#183D2B", foreground="#E8D9AC")
 
@@ -35,18 +35,8 @@ def create_main_window():
     musicframe.grid(row=0, column=1, sticky="nsew")
 
     # Player Bar Frame
-    playerframe = create_player_bar(mainframe)
+    playerframe = create_player_bar(mainframe, player)
     playerframe.grid(row=1, column=0, columnspan=2, sticky="ew")
 
     # Keeps it running
     app.mainloop()
-
-    # # Loop to create 10 columns and make them stretch evenly
-    # for col in range(10):
-    #     app.columnconfigure(col, weight=1)
-
-    # # Example widgets filling all 10 columns
-    # for col in range(10):
-    #     lbl = tk.Label(app, text=f"Col {col}", bg="lightblue", relief="solid")
-    #     # 'sticky="nsew"' makes the widget fill the entire grid cell
-    #     lbl.grid(row=0, column=col, padx=5, pady=5, sticky="nsew")
