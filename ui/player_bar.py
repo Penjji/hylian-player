@@ -3,15 +3,34 @@ from tkinter import ttk
 
 
 def create_player_bar(mainframe):
-    playerframe = ttk.Frame(mainframe, padding=3)
+    def update_volume(val):
+        # val is passed automatically as a string
+        volume_label.config(text=f"Volume: {val}%")
 
-    playerframe_backwards = ttk.Button(text="backwards")
-    playerframe_backwards.grid(row=1, column=0)
+    playerframe = ttk.Frame(mainframe, padding=10)
 
-    playerframe_pause = ttk.Button(text="play/pause")
-    playerframe_pause.grid(row=2, column=0)
+    playerframe_backwards = ttk.Button(playerframe, text="backwards")
+    playerframe_backwards.grid(row=0, column=0, padx=5)
 
-    playerframe_forward = ttk.Button(text="forward")
-    playerframe_forward.grid(row=3, column=0)
+    playerframe_pause = ttk.Button(playerframe, text="play/pause")
+    playerframe_pause.grid(row=0, column=1, padx=5)
+
+    playerframe_forward = ttk.Button(playerframe, text="forward")
+    playerframe_forward.grid(row=0, column=2, padx=5)
+
+    volume_slider = tk.Scale(
+        playerframe,
+        from_=0,
+        to=100,
+        orient=tk.HORIZONTAL,
+        command=update_volume,
+        length=100,
+    )
+
+    volume_slider.set(50)  # Set initial volume to 50%
+    volume_slider.grid(row=0, column=4, pady=10, sticky="e")
+
+    volume_label = tk.Label(playerframe, text="Volume: 50%")
+    volume_label.grid(row=0, column=5, pady=5)
 
     return playerframe
