@@ -20,7 +20,7 @@ def create_player_bar(mainframe, player):
     playerframe = ttk.Frame(mainframe, padding=10)
 
     playerframe_backwards = ttk.Button(playerframe, text="backwards")
-    playerframe_backwards.grid(row=0, column=0, padx=5)
+    playerframe_backwards.grid(row=0, column=0, padx=(250, 5))
 
     playerframe_pause = ttk.Button(
         playerframe, text="play/pause", command=toggle_playback
@@ -40,9 +40,9 @@ def create_player_bar(mainframe, player):
     )
 
     volume_slider.set(50)  # Set initial volume to 50%
-    volume_slider.grid(row=0, column=4, pady=10, sticky="e")
+    volume_slider.grid(row=0, column=4, padx=(150, 0), sticky="e")
 
     volume_label = tk.Label(playerframe, text="Volume: 50%")
-    volume_label.grid(row=0, column=5, pady=5)
+    volume_label.grid(row=0, column=5)
 
     return playerframe
