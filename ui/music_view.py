@@ -1,5 +1,4 @@
-from tkinter import font
-from tkinter import ttk
+from tkinter import font, ttk
 
 
 def create_music_view(mainframe):
@@ -13,5 +12,8 @@ def create_music_view(mainframe):
         font=custom_font,
     )
     musicframe_label.grid(row=0, column=0)
+
+    musicframe_button = ttk.Button(musicframe, text="Import Music")
+    musicframe_button.grid(row=0, column=1, sticky="e")
 
     return musicframe
