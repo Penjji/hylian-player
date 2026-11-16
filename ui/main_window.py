@@ -1,3 +1,4 @@
+from tkinter import *
 import tkinter as tk
 from tkinter import ttk
 
@@ -14,6 +15,8 @@ def create_main_window(player):
     app.geometry("800x500")
     app.columnconfigure(0, weight=1)
     app.rowconfigure(0, weight=1)
+    icon = PhotoImage(file="assets/icons/triforce.png")
+    app.iconphoto(True, icon)
 
     style = ttk.Style()  # Color Palette Main Background-#183D28 Dark Panels-#102A1D Borders and accents-#B79A50 Text-#E8D9AC
     style.configure("TFrame", background="#183D2B")
