@@ -1,4 +1,5 @@
 from tkinter import font, ttk
+from tkinter import *
 
 
 def create_music_view(mainframe):
