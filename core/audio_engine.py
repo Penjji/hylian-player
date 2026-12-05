@@ -12,12 +12,19 @@ def create_audio_engine():
 
 
 def play_audio(player):
-    player.play()
+    player.play() # Play the audio using the VLC player
 
 
 def pause_audio(player):
-    player.pause()
+    player.pause() # Pause the audio playback
 
 
 def stop_audio(player):
-    player.stop()
+    player.stop() # Stop the audio playback (not sure what this is needed for)
+
+def next_song(player):
+    player.skip()  # Skip to the next song in the playlist
+
+def previous_song(player):
+    player.previous()  # Go back to the previous song in the playlist
+    
