@@ -1,19 +1,44 @@
 from tkinter import filedialog, font, ttk
 from pathlib import Path
 from tkinter import Listbox
+from core.audio_engine import load_audio, play_audio
 
+def create_music_view(mainframe, vlc_instance, player):
+    audio_files = []
+    def select_song(event):
+        selection = musicframe_list_box.curselection()
+        print("Selection:", selection)
+        
+        if not selection:
+            return
 
-def create_music_view(mainframe):
+        selected_index = selection[0]
+        selected_audio = audio_files[selected_index]
+        print("Selected file:", selected_audio)
+        print("File exists:", selected_audio.exists())
+
+        load_audio(vlc_instance, player, selected_audio)
+        print("Loading audio...")
+
+        result = player.play()
+        print("VLC play result:", result)
+
+        musicframe.after(
+        1500,
+        lambda: print("VLC state:", player.get_state())
+        )
 
     def import_music():
-        mp3_files = file_picker()
-        if not mp3_files:
+        nonlocal audio_files
+
+        audio_files = file_picker()
+        if not audio_files:
             return
 
         musicframe_list_box.delete(0, "end")
-        for audio_file in mp3_files:
-            musicframe_list_box.insert("end", audio_file.stem)  # name without ".mp3"
-            print(audio_file)
+
+        for audio_file in audio_files:
+            musicframe_list_box.insert("end", audio_file.stem)
 
     musicframe = ttk.Frame(mainframe, padding=10)
     musicframe.columnconfigure(1, weight=1)
@@ -25,6 +50,7 @@ def create_music_view(mainframe):
         background="#183D2B",
         foreground="#E8D9AC",
     )
+    musicframe_list_box.bind("<<ListboxSelect>>", select_song)
     musicframe_list_box.grid(row=0, column=0)
 
     musicframe_button = ttk.Button(musicframe, text="Import Music", command=import_music)

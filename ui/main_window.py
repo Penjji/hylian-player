@@ -6,7 +6,7 @@ from .player_bar import create_player_bar
 from .sidebar import create_sidebar
 
 
-def create_main_window(player):
+def create_main_window(vlc_instance,player):
     app = tk.Tk()
 
     # Main Window
@@ -33,7 +33,7 @@ def create_main_window(player):
     sidebar.grid(row=0, column=0, sticky="nw")
 
     # Music Frame
-    musicframe = create_music_view(mainframe)
+    musicframe = create_music_view(mainframe, vlc_instance, player)
     musicframe.grid(row=0, column=1, sticky="nsew")
 
     # Player Bar Frame
