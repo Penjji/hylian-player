@@ -7,6 +7,7 @@ from .sidebar import create_sidebar
 
 
 def create_main_window(vlc_instance,player):
+    # Literally makes the application
     app = tk.Tk()
 
     # Main Window

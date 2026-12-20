@@ -4,6 +4,7 @@ from tkinter import Listbox
 from core.audio_engine import load_audio, play_audio
 
 def create_music_view(mainframe, vlc_instance, player):
+    # The index for the songs TODO skip and rewind button with this I think
     audio_files = []
     def select_song(event):
         selection = musicframe_list_box.curselection()
@@ -34,7 +35,7 @@ def create_music_view(mainframe, vlc_instance, player):
         audio_files = file_picker()
         if not audio_files:
             return
-
+        #Takes off the path and extensions
         musicframe_list_box.delete(0, "end")
 
         for audio_file in audio_files:
@@ -61,12 +62,12 @@ def create_music_view(mainframe, vlc_instance, player):
 
 def file_picker():
     folder = filedialog.askdirectory()
-    if not folder:  # user hit Cancel
+    if not folder:  # User hit Cancel
         return []
-
+    # Lets all these file extensions through
     folder_path = Path(folder)
     extensions = {".mp3", ".wav", ".flac", ".m4a"}
-
+    #  ?
     audio_files = [
     path for path in folder_path.iterdir()
     if path.is_file() and path.suffix.lower() in extensions
